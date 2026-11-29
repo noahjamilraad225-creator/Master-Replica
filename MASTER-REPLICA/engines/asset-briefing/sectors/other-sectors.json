@@ -1,0 +1,159 @@
+{
+  "restaurant": {
+    "subjectClassifier": [
+      { "keywords": ["plat", "menu", "carte", "dish", "signature"], "subject": "plats", "match": "slot|alt" },
+      { "keywords": ["salle", "intérieur", "dining", "ambiance"], "subject": "salle", "match": "slot|alt|section" },
+      { "keywords": ["chef", "cuisine", "kitchen", "équipe", "team"], "subject": "chef-equipe", "match": "slot|alt" },
+      { "keywords": ["façade", "terrasse", "entrée", "extérieur"], "subject": "facade-terrasse", "match": "slot|alt" },
+      { "keywords": ["boisson", "cocktail", "vin", "drink"], "subject": "boissons", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "plats": [
+        { "id": "pl-01", "name": "1 photo par plat du site (48° au-dessus, lumière naturelle, fond épuré)", "priority": "must", "notes": "quantité exacte = nombre de plats réellement montrés sur le site ; stylisme : serviette/couverts propres, portion complète" },
+        { "id": "pl-02", "name": "Vue du menu/dessert du jour si présent", "priority": "should" }
+      ],
+      "salle": [
+        { "id": "sl-01", "name": "Salle — vue générale depuis l'entrée", "priority": "must" },
+        { "id": "sl-02", "name": "Tables dressées de près (vaisselle, verres)", "priority": "must" },
+        { "id": "sl-03", "name": "Chaises et détails de décoration", "priority": "should" }
+      ],
+      "chef-equipe": [
+        { "id": "cf-01", "name": "Chef au travail (cuisine ouverte)", "priority": "should", "notes": "autorisation explicite requise" },
+        { "id": "cf-02", "name": "Équipe en salle", "priority": "should", "notes": "autorisations individuelles requises" }
+      ],
+      "facade-terrasse": [
+        { "id": "fc-01", "name": "Façade avec enseigne", "priority": "must" },
+        { "id": "fc-02", "name": "Terrasse dressée", "priority": "should" }
+      ],
+      "boissons": [
+        { "id": "bo-01", "name": "1 photo par boisson signature montrée", "priority": "should" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-ambiance-01", "name": "VIDÉO AMBIANCE SALLE", "durationSec": "8-12", "scenes": ["entrée", "avancée dans la salle", "tables dressées", "cuisine ouverte si visible"], "priority": "must" },
+      { "id": "vid-plat-01", "name": "VIDÉO PRÉPARATION PLAT SIGNATURE", "durationSec": "10-15", "scenes": ["ingrédients", "dressage en timelapse", "plan final du plat fini"], "priority": "should" }
+    ]
+  },
+  "immobilier": {
+    "subjectClassifier": [
+      { "keywords": ["maison", "villa", "appartement", "property", "biens"], "subject": "biens", "match": "slot|alt|section" },
+      { "keywords": ["jardin", "piscine", "aérienne", "drone", "garden"], "subject": "exterieurs", "match": "slot|alt" },
+      { "keywords": ["façade", "immeuble", "building"], "subject": "facade", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "biens": [
+        { "id": "bi-01", "name": "Par bien du site : vue extérieure complète", "priority": "must", "notes": "répéter la liste complète par bien présent sur le site" },
+        { "id": "bi-02", "name": "Salon — vue générale + 3/4", "priority": "must" },
+        { "id": "bi-03", "name": "Chambres (1 vue générale + 1 détail par chambre)", "priority": "must" },
+        { "id": "bi-04", "name": "Cuisine — vue générale + détails équipements", "priority": "must" },
+        { "id": "bi-05", "name": "Salles de bain (entrée + douche/baignoire)", "priority": "must" }
+      ],
+      "exterieurs": [
+        { "id": "ex-01", "name": "Jardin et espaces verts", "priority": "must" },
+        { "id": "ex-02", "name": "Piscine si présente", "priority": "should" },
+        { "id": "ex-03", "name": "Vue aérienne (drone) si le site la montre", "priority": "should", "notes": "réglementation drone à respecter" }
+      ],
+      "facade": [
+        { "id": "fa-01", "name": "Façade complète + détails architecturaux", "priority": "must" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-tour-01", "name": "VIDÉO VISITE DU BIEN", "durationSec": "15-30", "scenes": ["extérieur", "entrée", "pièce par pièce dans l'ordre de la visite", "extérieur final"], "camera": "gimbal, marche lente", "priority": "must" }
+    ]
+  },
+  "clinique": {
+    "confidentiality": "STRICT : aucun patient identifiable, aucune zone de soins active, autorisations écrites pour le personnel",
+    "subjectClassifier": [
+      { "keywords": ["réception", "accueil", "lobby"], "subject": "accueil", "match": "slot|alt" },
+      { "keywords": ["consultation", "cabinet", "salle"], "subject": "salles-consultation", "match": "slot|alt" },
+      { "keywords": ["équipement", "matériel", "technologie", "imagerie"], "subject": "equipements", "match": "slot|alt" },
+      { "keywords": ["équipe", "docteur", "praticien", "personnel"], "subject": "equipe", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "accueil": [
+        { "id": "ac-01", "name": "Façade de la clinique", "priority": "must" },
+        { "id": "ac-02", "name": "Réception et salle d'attente (sans patients)", "priority": "must" }
+      ],
+      "salles-consultation": [
+        { "id": "sc-01", "name": "Salle de consultation vide — vue générale", "priority": "must" },
+        { "id": "sc-02", "name": "Détails du matériel de consultation", "priority": "should" }
+      ],
+      "equipements": [
+        { "id": "eq-01", "name": "1 photo par équipement majeur montré sur le site", "priority": "must", "notes": "quantité = nombre d équipements réellement montrés" }
+      ],
+      "equipe": [
+        { "id": "eqq-01", "name": "Portraits du personnel (autorisation écrite requise)", "priority": "should" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-parcours-01", "name": "VIDÉO PARCOURS PATIENT (sans patients)", "durationSec": "15-25", "scenes": ["entrée", "accueil", "couloirs", "salle de consultation"], "priority": "must" }
+    ]
+  },
+  "gym": {
+    "subjectClassifier": [
+      { "keywords": ["machine", "tapis", "cardio", "poids", "training"], "subject": "machines-zones", "match": "slot|alt" },
+      { "keywords": ["coach", "cours", "collectif", "coachs"], "subject": "coachs-cours", "match": "slot|alt" },
+      { "keywords": ["vestiaire", "locker", "douche"], "subject": "vestiaires", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "machines-zones": [
+        { "id": "mz-01", "name": "Vue générale de chaque zone (cardio, poids, libre)", "priority": "must" },
+        { "id": "mz-02", "name": "1 photo par machine majeure montrée sur le site", "priority": "must", "notes": "quantité = machines réellement montrées" }
+      ],
+      "coachs-cours": [
+        { "id": "cc-01", "name": "Coachs en action (autorisation requise)", "priority": "should" },
+        { "id": "cc-02", "name": "Cours collectif (autorisation des participants)", "priority": "should" }
+      ],
+      "vestiaires": [
+        { "id": "vt-01", "name": "Vestiaires — casiers et douches", "priority": "should" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-training-01", "name": "VIDÉO TRAINING AMBIANCE", "durationSec": "10-15", "scenes": ["entrée", "zones d'entraînement", "détails machines"], "priority": "must" }
+    ]
+  },
+  "automobile": {
+    "subjectClassifier": [
+      { "keywords": ["véhicule", "voiture", "modèle", "car"], "subject": "vehicule", "match": "slot|alt|section" },
+      { "keywords": ["intérieur", "intérieur", "cockpit", "sièges"], "subject": "interieur", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "vehicule": [
+        { "id": "vh-01", "name": "Extérieur : avant, arrière, profil gauche, profil droit (4 photos minimum par véhicule)", "priority": "must" },
+        { "id": "vh-02", "name": "Détails : jantes, calandre, feux, rétroviseurs", "priority": "must" },
+        { "id": "vh-03", "name": "Fond neutre ou lieu signature cohérent avec le site", "priority": "must" }
+      ],
+      "interieur": [
+        { "id": "in-01", "name": "Volant et tableau de bord", "priority": "must" },
+        { "id": "in-02", "name": "Sièges avant et arrière", "priority": "must" },
+        { "id": "in-03", "name": "Détails équipements (écran, surpiqûres)", "priority": "should" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-drive-01", "name": "VIDÉO CONDUITE", "durationSec": "12-20", "scenes": ["extérieur statique", "mise en route", "roulage (route sûre et autorisée)", "plan final"], "priority": "must", "notes": "respecter le code de la route et les autorisations de lieu" }
+    ]
+  },
+  "mode": {
+    "subjectClassifier": [
+      { "keywords": ["produit", "item", "collection", "look"], "subject": "produits", "match": "slot|alt|section" },
+      { "keywords": ["matière", "tissu", "détail", "couture", "texture"], "subject": "details-matiere", "match": "slot|alt" },
+      { "keywords": ["porté", "model", "lookbook", "campagne"], "subject": "porte", "match": "slot|alt" }
+    ],
+    "shotLists": {
+      "produits": [
+        { "id": "pr-01", "name": "1 photo produit par article du site (fond neutre, plat ou cintre selon le site)", "priority": "must", "notes": "quantité = nombre exact d articles" },
+        { "id": "pr-02", "name": "Étiquette et marquage", "priority": "should" }
+      ],
+      "details-matiere": [
+        { "id": "dm-01", "name": "Texture et coutures en macro", "priority": "must" }
+      ],
+      "porte": [
+        { "id": "po-01", "name": "Vêtements portés (mannequin — autorisation + diversité cohérente avec le site)", "priority": "must" },
+        { "id": "po-02", "name": "Mises en situation lifestyle", "priority": "should" }
+      ]
+    },
+    "videoTemplates": [
+      { "id": "vid-look-01", "name": "VIDÉO LOOKBOOK", "durationSec": "10-20", "scenes": ["détails matière", "porté", "mise en situation"], "priority": "should" }
+    ]
+  }
+}

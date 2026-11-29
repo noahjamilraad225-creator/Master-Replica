@@ -1,0 +1,19 @@
+{
+  "comment": "Chemins MACHINE-SPÉCIFIQUES des quatre modules mobiles indépendants. Ajuster par machine (même philosophie que environment_specific du MANIFEST : rien de machine-local dans le dépôt lui-même).",
+  "modules": {
+    "reconBridge": "C:/Users/noahj/OneDrive/Desktop/test skill/mobile-recon-bridge",
+    "reEngine": "C:/Users/noahj/OneDrive/Desktop/test skill/mobile-re-engine",
+    "qaEngine": "C:/Users/noahj/OneDrive/Desktop/test skill/mobile-qa-engine",
+    "visualMotion": "C:/Users/noahj/OneDrive/Desktop/test skill/mobile-visual-motion"
+  },
+  "device": "emulator-5554",
+  "appiumBase": "http://127.0.0.1:4723",
+  "outputRoot": "C:/Users/noahj/OneDrive/Desktop/test skill/mobile-pipeline-runs",
+  "budgets": {
+    "discoverDeadlineMin": 8,
+    "qaDeadlineMin": 8,
+    "qaMaxTests": 32,
+    "motionTransitions": 2,
+    "statesMax": 6
+  }
+}

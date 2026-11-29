@@ -1,0 +1,439 @@
+{
+  "skill": "master-replica",
+  "version": "1.5.0-asset-briefing",
+  "previous_version": "1.4.0-mobile-pipeline",
+  "generated_at": "2026-11-28T11:25:32.026Z",
+  "architecture": {
+    "engines": 11,
+    "pipeline_phases": 21,
+    "activation_modes": 4,
+    "laws": 4,
+    "quality_gates": "6 named (VISUAL incl. asset fidelity / MOTION / INTERACTION / NAVIGATION / FUNCTIONAL / REGRESSION)",
+    "templates": 10,
+    "python_tools": 3,
+    "node_tools": 23
+  },
+  "v1.3.0_changes": [
+    "Plan approved by user before implementation (explicit approval-first workflow per instructions)",
+    "UPDATED templates/asset-inventory.md: resolution column + matching status (EXACT_MATCH/AUTHORIZED_EQUIVALENT/REPLACEMENT/MISSING/UNVERIFIED — never claimed without evidence) + confidence; two independent axes (preservation workflow vs rendering fidelity)",
+    "UPDATED engines/replica-diff: Step 4b Asset fidelity & global visual consistency — image quality audit (14 checks at multiple viewports), content consistency (poster-movie, product-photo, title-image, no residual placeholders, no wrong duplicates), global cross-page visual consistency (typo/color/spacing/radii/shadows across pages; reference inconsistencies reproduced, never fixed)",
+    "NEW templates/asset-fidelity-report.md: Part-8 counts + discrepancy rows with evidence + global consistency findings + verdict",
+    "UPDATED engines/replica-build: images load exactly as reference (lazy/eager, srcset breakpoints, object-fit/position verbatim, originals only)",
+    "UPDATED engines/replica-test: fail on failed image requests (broken assets, 404s)",
+    "UPDATED engines/replica-recon: asset discovery extended (video posters, galleries, thumbnails, decorative graphics, metadata, CSS backgrounds, asset directories)",
+    "UPDATED SKILL.md: VISUAL GATE now includes asset fidelity; template count 9->10"
+  ],
+  "files_count": 75,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha1": "017e4eddfdf6a5a2c5cb4b71f4fb13005a1161e6",
+      "bytes": 18037
+    },
+    {
+      "path": "core/asset-preservation.md",
+      "sha1": "94c13c9a8cd4be7347d59b6efab2f85362b75c86",
+      "bytes": 5474
+    },
+    {
+      "path": "core/human-approval.md",
+      "sha1": "fcf436c2fc6f51823c75ecb6e02cb71d7832bbe7",
+      "bytes": 5149
+    },
+    {
+      "path": "core/orchestration.md",
+      "sha1": "06fd0de0f63b0908a1beb2e9ad638831d2a025a2",
+      "bytes": 5559
+    },
+    {
+      "path": "core/pixel-fidelity.md",
+      "sha1": "32479f6c3f7c6bcc24ee4799bb10d104923c54c3",
+      "bytes": 5168
+    },
+    {
+      "path": "core/platform-detection.md",
+      "sha1": "1358b200e1f9594a6892c4caddf87e0553cb35de",
+      "bytes": 3024
+    },
+    {
+      "path": "core/security.md",
+      "sha1": "070ffeedf07218124f9b89f35ea761770e1404e0",
+      "bytes": 3315
+    },
+    {
+      "path": "engines/brand-integration/SKILL.md",
+      "sha1": "093724258ceef0fef8a025d549aa31dc42eee01f",
+      "bytes": 5361
+    },
+    {
+      "path": "engines/clone-ui/SKILL.md",
+      "sha1": "900e350528d502e276fb23bb11487d3c2ba6f72e",
+      "bytes": 11734
+    },
+    {
+      "path": "engines/replica-architect/SKILL.md",
+      "sha1": "5a0798995e33aa000b4d6ebf52c9ab8815950a25",
+      "bytes": 3284
+    },
+    {
+      "path": "engines/replica-build/SKILL.md",
+      "sha1": "433988136a623aeb8e44b49da38cd3928630c7e8",
+      "bytes": 7512
+    },
+    {
+      "path": "engines/replica-design/SKILL.md",
+      "sha1": "c4cd0a395c5a4f7028d6729dc0c82dfbc07377a1",
+      "bytes": 3588
+    },
+    {
+      "path": "engines/replica-diff/SKILL.md",
+      "sha1": "715992e6aa2c9b72d7d81162abc71446bdd10cdf",
+      "bytes": 5843
+    },
+    {
+      "path": "engines/replica-functional-audit/SKILL.md",
+      "sha1": "c0f8943bbfe29f70137f75812645d619031c599e",
+      "bytes": 9770
+    },
+    {
+      "path": "engines/replica-motion-engine/SKILL.md",
+      "sha1": "f86b4ec9b2a6808d7130e5a5e6c6c7e7f621450a",
+      "bytes": 6926
+    },
+    {
+      "path": "engines/replica-recon/SKILL.md",
+      "sha1": "13cb6f7cb0e7a340e1ad8e3e491d4e015b11f180",
+      "bytes": 7950
+    },
+    {
+      "path": "engines/replica-test/SKILL.md",
+      "sha1": "e2de33ad876b3ca4c078b262c7968a6f74bd3b83",
+      "bytes": 9982
+    },
+    {
+      "path": "engines/replicate-ui/SKILL.md",
+      "sha1": "ccc1fbc38189022c3a649c9c9bb64a1b782d9c59",
+      "bytes": 10344
+    },
+    {
+      "path": "engines/replicate-ui/references/bundle-forensics.md",
+      "sha1": "02778b58d628bee46829b3bbd19c2d399f77d76e",
+      "bytes": 7054
+    },
+    {
+      "path": "engines/replicate-ui/references/replica-architecture.md",
+      "sha1": "05037afd75b540026b875cd6d6e2c35ecc02451e",
+      "bytes": 12641
+    },
+    {
+      "path": "engines/replicate-ui/references/verification.md",
+      "sha1": "c4c43279d400ecbfe07bc2e113e1413ac106b046",
+      "bytes": 21440
+    },
+    {
+      "path": "engines/replicate-ui/scripts/behaviour-probe.mjs",
+      "sha1": "609888f327b79660cbd34a24784533e4ae059c11",
+      "bytes": 5297
+    },
+    {
+      "path": "engines/replicate-ui/scripts/bundle-modules.mjs",
+      "sha1": "5803c3fdd20feec900d2f2ec3cd5719273aec698",
+      "bytes": 5061
+    },
+    {
+      "path": "engines/replicate-ui/scripts/capture.mjs",
+      "sha1": "d3da1e315726a28f06ad285dd155ed750b942ef9",
+      "bytes": 5096
+    },
+    {
+      "path": "engines/replicate-ui/scripts/compare.mjs",
+      "sha1": "c658cef4096a462b9936ce20de36d57aaea10164",
+      "bytes": 4043
+    },
+    {
+      "path": "engines/replicate-ui/scripts/computed-diff.mjs",
+      "sha1": "59ae726a37a9c3e22d8ad1babd2ba06507945815",
+      "bytes": 9612
+    },
+    {
+      "path": "engines/replicate-ui/scripts/css-rules.mjs",
+      "sha1": "a80acad2c60b0abfb28c12e4888c7c000d829421",
+      "bytes": 3441
+    },
+    {
+      "path": "engines/replicate-ui/scripts/dom-diff.mjs",
+      "sha1": "ae34ee5783e2c20bf419ed3a57927970ab78202b",
+      "bytes": 5037
+    },
+    {
+      "path": "engines/replicate-ui/scripts/dom-dump.mjs",
+      "sha1": "6d88f606197402959923b3322f1bf6ac264c3255",
+      "bytes": 4360
+    },
+    {
+      "path": "engines/replicate-ui/scripts/element-diff.mjs",
+      "sha1": "34d19d2d3dad73987b0eb4324dc8c430338733b0",
+      "bytes": 15891
+    },
+    {
+      "path": "engines/replicate-ui/scripts/fingerprint-version.mjs",
+      "sha1": "9479b9941ffdf1322c95405817fac20cb8862b44",
+      "bytes": 1823
+    },
+    {
+      "path": "engines/replicate-ui/scripts/icons.mjs",
+      "sha1": "dad73a54407f52da75d630f745fa0dafffa93e5a",
+      "bytes": 2108
+    },
+    {
+      "path": "engines/replicate-ui/scripts/lib.mjs",
+      "sha1": "51b31d3a990edc0b5c10fe4980cf5ff86a697bd8",
+      "bytes": 15213
+    },
+    {
+      "path": "engines/replicate-ui/scripts/measure.mjs",
+      "sha1": "86b15cd5a67ae03a9adf124998928d1548cc0f8f",
+      "bytes": 2804
+    },
+    {
+      "path": "engines/replicate-ui/scripts/package.json",
+      "sha1": "aaca04520deb01bd7e129ef173b1af80340a440b",
+      "bytes": 294
+    },
+    {
+      "path": "engines/replicate-ui/scripts/png-tools.mjs",
+      "sha1": "b0e16a84e7f7299a973225bfc39ecfbacca2a76a",
+      "bytes": 2021
+    },
+    {
+      "path": "engines/replicate-ui/scripts/replica.config.example.mjs",
+      "sha1": "15d5b22ae9d23ddb89a471243bf2cab68d945391",
+      "bytes": 7007
+    },
+    {
+      "path": "engines/replicate-ui/scripts/rsc-refs.mjs",
+      "sha1": "d966b78767acf8f97f8d09a3a2353ea4793e0059",
+      "bytes": 2074
+    },
+    {
+      "path": "engines/replicate-ui/scripts/setup.mjs",
+      "sha1": "24103957e66116cb9df5f9b53cb9fc1c696a839a",
+      "bytes": 2539
+    },
+    {
+      "path": "engines/replicate-ui/scripts/snapdiff.mjs",
+      "sha1": "078fdf0deac1e4cb85a6abaa4bab6bc2e5576592",
+      "bytes": 5826
+    },
+    {
+      "path": "engines/replicate-ui/scripts/snapshot.mjs",
+      "sha1": "d297a1a221db518dfe5f11409718ab8148c3974b",
+      "bytes": 18029
+    },
+    {
+      "path": "engines/replicate-ui/scripts/states.mjs",
+      "sha1": "5f9890d34789237af07799d185dbae5cdf06941d",
+      "bytes": 5920
+    },
+    {
+      "path": "engines/replicate-ui/scripts/theme-leak.mjs",
+      "sha1": "1887b13d0bce69c3ff7d60e2ffa4ceb4e8607bbb",
+      "bytes": 4447
+    },
+    {
+      "path": "engines/replicate-ui/scripts/tokens.mjs",
+      "sha1": "87a02713a57ee65b1378defcaf79805082ce9352",
+      "bytes": 2702
+    },
+    {
+      "path": "engines/replicate-ui/scripts/verify.mjs",
+      "sha1": "e78508bc924fa9f3ccf252d053581e940dd855f4",
+      "bytes": 10576
+    },
+    {
+      "path": "scripts/contrast.py",
+      "sha1": "15683107067095b4943e877a4b090effe43d8990",
+      "bytes": 5373
+    },
+    {
+      "path": "scripts/imgdiff.py",
+      "sha1": "13442daaa1d5edec49fd17fcbb6b7f44bdce4945",
+      "bytes": 16557
+    },
+    {
+      "path": "scripts/parity.py",
+      "sha1": "2871e4e45bd38a33a6a4ba0bfc191a4e10c6a6f2",
+      "bytes": 8943
+    },
+    {
+      "path": "templates/asset-fidelity-report.md",
+      "sha1": "84625b2282ac35db1a4b472f8d05be27f3c8f2ab",
+      "bytes": 2083
+    },
+    {
+      "path": "templates/asset-inventory.md",
+      "sha1": "29350878055bbb779b55fda47e41828bc89b0cd3",
+      "bytes": 3954
+    },
+    {
+      "path": "templates/brand-asset-analysis.md",
+      "sha1": "258382ca9f62e7183208626d279377902cba0738",
+      "bytes": 4100
+    },
+    {
+      "path": "templates/component-inventory.md",
+      "sha1": "541c83364ef51ab84f53948a45dd06edb71dcb31",
+      "bytes": 1638
+    },
+    {
+      "path": "templates/design-tokens.json",
+      "sha1": "9a4891186e9459539482dd10cf6017673c192ad6",
+      "bytes": 2227
+    },
+    {
+      "path": "templates/functional-audit.md",
+      "sha1": "484dd00254cfef77837b4011eacf0e7c9d32cffa",
+      "bytes": 5682
+    },
+    {
+      "path": "templates/interaction-inventory.md",
+      "sha1": "63f40c24837f65e793436e4e13244b067222a3e1",
+      "bytes": 6762
+    },
+    {
+      "path": "templates/motion-inventory.md",
+      "sha1": "aef49eba863de3380d27ff8b24524493ba519fa6",
+      "bytes": 2992
+    },
+    {
+      "path": "templates/screen-inventory.md",
+      "sha1": "b68df43b5a7fff4e6ea54aab42ef36a91456e770",
+      "bytes": 2967
+    },
+    {
+      "path": "templates/visual-audit.md",
+      "sha1": "5ed8ff83f06d887dbd93329250be718ebecfb85b",
+      "bytes": 1916
+    },
+    {
+      "path": "workflows/android.md",
+      "sha1": "f8c690a69104e10a804d8b5c84f68042a1389efa",
+      "bytes": 2524
+    },
+    {
+      "path": "workflows/desktop.md",
+      "sha1": "aeccdad719c788b3762edf9cefd7db795a594790",
+      "bytes": 2878
+    },
+    {
+      "path": "workflows/ios.md",
+      "sha1": "96b3dbb24363a44394eadf1212e782de963a9e17",
+      "bytes": 3142
+    },
+    {
+      "path": "workflows/web.md",
+      "sha1": "16447fb307d79ca7183f431bda17e64db365cd1a",
+      "bytes": 3302
+    },
+    {
+      "path": "workflows/mobile-pipeline.md",
+      "sha1": "bb2eaa5cf95c22918bd75eb56b9a1a7b770fad39",
+      "bytes": 3189
+    },
+    {
+      "path": "mobile/pipeline.config.json",
+      "sha1": "fe630b8eb9df1907a1a8b38c8149a33a8f5ac51e",
+      "bytes": 863
+    },
+    {
+      "path": "mobile/pipeline.mjs",
+      "sha1": "bfa59770ff40efef20e6d7d8b96048ebf5a6c225",
+      "bytes": 11484
+    },
+    {
+      "path": "mobile/reconstruction-brief.mjs",
+      "sha1": "aa0f5c62f6d1ca860611b736322de47b03d73d66",
+      "bytes": 9199
+    },
+    {
+      "path": "mobile/integration.test.mjs",
+      "sha1": "4579df9942cf84e8892d4c6c40222a20650a34de",
+      "bytes": 4458
+    },
+    {
+      "path": "mobile/README.md",
+      "sha1": "bf9c22eed9acc34da7f3a17d011d8314af78fd52",
+      "bytes": 989
+    },
+    {
+      "path": "engines/asset-briefing/SKILL.md",
+      "sha1": "8e7b03cbfa8d25c4f0fcae70c92aff71d7c5a496",
+      "bytes": 3511
+    },
+    {
+      "path": "engines/asset-briefing/sectors/hotel.json",
+      "sha1": "b825b1d4ccb41fdb9117a70a8b01a8f38385ba04",
+      "bytes": 6654
+    },
+    {
+      "path": "engines/asset-briefing/sectors/other-sectors.json",
+      "sha1": "383d1303b88fc417bbd4186fad1eb3447f7e4271",
+      "bytes": 9851
+    },
+    {
+      "path": "engines/asset-briefing/scripts/media-crawl.mjs",
+      "sha1": "7891e7ffa16a2ccb99849b08aa5e03ff57854be7",
+      "bytes": 12503
+    },
+    {
+      "path": "engines/asset-briefing/scripts/asset-brief.mjs",
+      "sha1": "68bd12cce864d52710216a66bf6822378292e5eb",
+      "bytes": 21706
+    },
+    {
+      "path": "engines/asset-briefing/scripts/png-cjs.cjs",
+      "sha1": "e8c4a97e412a090a75835d2b9c5a0f319ccbd4a5",
+      "bytes": 4756
+    },
+    {
+      "path": "engines/asset-briefing/tests/offline.test.cjs",
+      "sha1": "f7ce0cb0e30ab2331fa71064a6f7db1380667727",
+      "bytes": 18206
+    }
+  ],
+  "installations": [
+    {
+      "location": "project-master",
+      "path": "<workspace>/MASTER-REPLICA/",
+      "role": "editable source of truth"
+    },
+    {
+      "location": "zcode-user",
+      "path": "~/.agents/skills/master-replica/",
+      "role": "active discovery/activation"
+    },
+    {
+      "location": "antigravity-global",
+      "path": "~/.gemini/antigravity/skills/master-replica/",
+      "role": "Antigravity activation"
+    }
+  ],
+  "sync_policy": "edit project master first, then cp -r + diff -r to both installs; verify with MANIFEST hashes",
+  "environment_specific": "none in-repo; tooling workspace (~/.cache/replicate-web-ui) is machine-local, rebuilt by engines/replicate-ui/scripts/setup.mjs",
+  "v1.4.0_changes": [
+    "intégration contrôlée des 4 modules mobiles indépendants (recon-bridge, re-engine, qa-engine, visual-motion)",
+    "workflows/mobile-pipeline.md : pipeline 9 étapes (connect → bridge → validate → mre → mvm → qa → brief → review → handoff)",
+    "mobile/ : orchestrateur pipeline.mjs (resumable, budgets), reconstruction-brief.mjs (agrégation + unknowns/confiance + approval gate), config machine-spécifique, tests d'intégration",
+    "aucun moteur protégé modifié : les 62 fichiers v1.3 conservent leur sha1 ; 6 nouveaux fichiers ajoutés"
+  ],
+  "v1.5.0_changes": [
+    "nouveau moteur asset-briefing : briefing intelligent des besoins photo/vidéo AVANT reconstruction",
+    "analyse du site de référence (media-crawl Playwright) : tous les emplacements médias par page/section, desktop+mobile, palettes par slot mesurées",
+    "transformation en prises de vue individuelles ultra-précises par secteur (hôtel granulaire : chambre standard 8 prises, suite 6, sdb 3, lobby 4, restaurant 4, piscine 3, façade 2)",
+    "storyboards vidéo (durée, format, scènes ordonnées, caméra, lumière, erreurs à éviter)",
+    "quantités exactes dérivées des emplacements + déduplication réutilisation",
+    "import-validate : dimensions/ratio/résolution/luminosité/netteté/palette-sujet (détecte piscine à la place du lit), ffmpeg normalise JPEG/WebP",
+    "statuts de production + progression, gestion assets manquants, secteurs multiples",
+    "tests 23/23 ; aucun moteur existant modifié (68 fichiers v1.4 conservent leur sha1)"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "sector": "hotel",
+  "subjectClassifier": [
+    { "keywords": ["suite", "suite junior"], "subject": "suite", "match": "slot|alt|section" },
+    { "keywords": ["chambre", "room", "standard", "double", "twin"], "subject": "chambre-standard", "match": "slot|alt|section" },
+    { "keywords": ["salle de bain", "bathroom", "douche", "baignoire"], "subject": "salle-de-bain", "match": "slot|alt" },
+    { "keywords": ["lobby", "réception", "reception", "accueil"], "subject": "lobby-reception", "match": "slot|alt|section" },
+    { "keywords": ["restaurant", "petit-déjeuner", "breakfast", "gastronomie", "plat"], "subject": "restaurant-plats", "match": "slot|alt|section" },
+    { "keywords": ["piscine", "pool", "spa", "wellness"], "subject": "piscine-spa", "match": "slot|alt|section" },
+    { "keywords": ["façade", "extérieur", "facade", "exterior", "entrée", "building", "terrasse", "jardin"], "subject": "exterieur-facade", "match": "slot|alt" },
+    { "keywords": ["salle de sport", "gym", "fitness"], "subject": "salle-sport", "match": "slot|alt" }
+  ],
+  "shotLists": {
+    "chambre-standard": [
+      { "id": "ch-std-01", "name": "Chambre standard — vue générale depuis l'entrée, lit au premier plan", "framing": "grand angle 16-24mm depuis la porte, hauteur poitrine", "priority": "must", "notes": "lumières allumées + lumière naturelle si possible, lit parfaitement fait" },
+      { "id": "ch-std-02", "name": "Lit photographié depuis son pied — oreillers et tête de lit visibles", "framing": "axe central symétrique", "priority": "must" },
+      { "id": "ch-std-03", "name": "Lit en diagonale depuis le coin gauche de la pièce", "framing": "diagonale, profondeur de pièce visible", "priority": "must" },
+      { "id": "ch-std-04", "name": "Rapproché literie + oreillers", "framing": "détail, texture du linge visible", "priority": "must" },
+      { "id": "ch-std-05", "name": "Tables de chevet et lampes", "framing": "détail symétrique", "priority": "should" },
+      { "id": "ch-std-06", "name": "Bureau et espace de travail", "framing": "3/4", "priority": "should" },
+      { "id": "ch-std-07", "name": "Télévision et meuble associé", "framing": "3/4, écran éteint", "priority": "should" },
+      { "id": "ch-std-08", "name": "Fauteuil / espace détente", "framing": "3/4", "priority": "should" }
+    ],
+    "salle-de-bain": [
+      { "id": "sdb-01", "name": "Salle de bain depuis son entrée", "framing": "grand angle, ensemble visible", "priority": "must" },
+      { "id": "sdb-02", "name": "Lavabo et miroir", "framing": "frontal", "priority": "must" },
+      { "id": "sdb-03", "name": "Douche ou baignoire", "framing": "3/4", "priority": "must" }
+    ],
+    "suite": [
+      { "id": "su-01", "name": "Suite — vue générale", "framing": "grand angle depuis l'entrée", "priority": "must" },
+      { "id": "su-02", "name": "Lit principal", "framing": "axe central", "priority": "must" },
+      { "id": "su-03", "name": "Salon de la suite", "framing": "3/4", "priority": "must" },
+      { "id": "su-04", "name": "Canapé et table basse", "framing": "frontal", "priority": "should" },
+      { "id": "su-05", "name": "Salle de bain de la suite + équipements premium", "framing": "grand angle", "priority": "must" },
+      { "id": "su-06", "name": "Vue depuis la fenêtre/balcon de la suite", "framing": "depuis l'intérieur, cadre avec rideaux", "priority": "should" }
+    ],
+    "lobby-reception": [
+      { "id": "lb-01", "name": "Réception photographiée de face", "framing": "frontal symétrique, comptoir complet", "priority": "must" },
+      { "id": "lb-02", "name": "Réception en perspective", "framing": "3/4 depuis le côté", "priority": "must" },
+      { "id": "lb-03", "name": "Lobby depuis l'entrée", "framing": "grand angle vertical", "priority": "must" },
+      { "id": "lb-04", "name": "Canapés et espace d'attente", "framing": "3/4", "priority": "should" }
+    ],
+    "restaurant-plats": [
+      { "id": "rs-01", "name": "Restaurant — vue générale salle", "framing": "grand angle, tables dressées", "priority": "must" },
+      { "id": "rs-02", "name": "Tables dressées de près", "framing": "détail, vaisselle visible", "priority": "must" },
+      { "id": "rs-03", "name": "Plats signatures (1 photo par plat signature du site)", "framing": "45° au-dessus de l'assiette, lumière naturelle", "priority": "must", "notes": "quantité = nombre de plats réellement montrés sur le site" },
+      { "id": "rs-04", "name": "Terrasse du restaurant si montrée sur le site", "framing": "grand angle", "priority": "should" }
+    ],
+    "piscine-spa": [
+      { "id": "pc-01", "name": "Piscine — vue générale", "framing": "grand angle, eau et ligne d'horizon", "priority": "must" },
+      { "id": "pc-02", "name": "Transats et pourtour", "framing": "3/4", "priority": "must" },
+      { "id": "pc-03", "name": "Détail de l'eau / reflets", "framing": "rapproché", "priority": "should" }
+    ],
+    "exterieur-facade": [
+      { "id": "fx-01", "name": "Façade extérieure", "framing": "frontale complète, heure dorée recommandée", "priority": "must" },
+      { "id": "fx-02", "name": "Entrée principale", "framing": "3/4 rapproché", "priority": "must" }
+    ],
+    "salle-sport": [
+      { "id": "gy-01", "name": "Salle de sport — vue générale", "framing": "grand angle", "priority": "should" }
+    ]
+  },
+  "videoTemplates": [
+    { "id": "vid-hero-01", "name": "VIDÉO HERO PRINCIPALE", "destination": "hero de la page d'accueil (si le site référence utilise une vidéo hero)", "durationSec": "10-15", "format": "16:9 horizontal + recadrage vertical mobile prévu", "scenes": ["vue extérieure de l'hôtel", "caméra avançant vers l'entrée", "passage vers le lobby", "plan final valorisant l'établissement"], "camera": "fluide, stabilisé (gimbal), avance lente", "lighting": "lumière naturelle, heure dorée recommandée", "avoid": ["texte incrusté", "mouvements brusques", "visages de clients reconnaissables sans autorisation"], "priority": "must" },
+    { "id": "vid-room-01", "name": "VIDÉO PRÉSENTATION D'UNE CHAMBRE", "destination": "page chambres (si vidéo présente sur le site référence)", "durationSec": "8-12", "scenes": ["plan large depuis l'entrée", "avancée lente vers le lit", "terminer sur un détail de literie"], "camera": "dolly lent ou main stabilisée", "priority": "should" },
+    { "id": "vid-pool-01", "name": "VIDÉO PISCINE", "destination": "section piscine/spa (si vidéo présente)", "durationSec": "6-10", "scenes": ["plan large", "mouvement latéral lent", "eau et installations mises en valeur"], "priority": "should" }
+  ]
+}
